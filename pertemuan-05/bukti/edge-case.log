@@ -1,0 +1,11 @@
+﻿kapasitas 0 (validasi) => 400 | {"message":"Input tidak valid","errors":{"formErrors":[],"fieldErrors":{"kapasitas":["Too small: expected number to be >=1"]}}}
+kapasitas 501 (validasi) => 400 | {"message":"Input tidak valid","errors":{"formErrors":[],"fieldErrors":{"kapasitas":["Too big: expected number to be <=500"]}}}
+kapasitas 2.5 (pecahan) => 400 | {"message":"Input tidak valid","errors":{"formErrors":[],"fieldErrors":{"kapasitas":["Invalid input: expected int, received number"]}}}
+kapasitas "2" (string) => 400 | {"message":"Input tidak valid","errors":{"formErrors":[],"fieldErrors":{"kapasitas":["Invalid input: expected number, received string"]}}}
+judul 2 karakter => 400 | {"message":"Input tidak valid","errors":{"formErrors":[],"fieldErrors":{"judul":["Too small: expected string to have >=3 characters"]}}}
+field asing role => 400 | {"message":"Input tidak valid","errors":{"formErrors":["Unrecognized key: \"role\""],"fieldErrors":{}}}
+JSON rusak => 400 | {"message":"Unexpected end of JSON input"}
+route tidak ada => 404 | {"message":"Route tidak ditemukan"}
+id bukan angka => 400 | {"message":"Input tidak valid","errors":{"formErrors":["Invalid input: expected number, received NaN"],"fieldErrors":{}}}
+delete tanpa token => 401 | {"message":"Silakan login"}
+POST jadwal tanpa token => 401 | {"message":"Silakan login"}

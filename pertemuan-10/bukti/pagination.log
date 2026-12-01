@@ -1,0 +1,6 @@
+﻿page=1 limit=5 -> total=6 data=5
+  judul: Integrasi Mobile Flutter | Integrasi Web Svelte | Relasi dan Transaksi | Validasi dan CRUD | Kelas Contoh Penuh
+page=2 limit=5 -> data=1 judul=Dasar HTTP dan Routing
+q=Svelte -> total=1 judul=Integrasi Web Svelte
+q=tidakada -> total=0 data=0
+page=0 -> 400

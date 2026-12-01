@@ -1,0 +1,10 @@
+﻿POST /auth/login admin 2026001/admin123
+200 role=ADMIN nama=Admin Praktikum
+POST /auth/login mahasiswa 2026002/mhs123
+200 role=MAHASISWA nama=Citra Contoh
+POST /auth/login salah
+401 {"message":"NIM atau password salah"}
+GET /auth/me dengan token
+200 nim=2026002 nama=Citra Contoh
+GET /auth/me tanpa token
+401 {"message":"Silakan login"}

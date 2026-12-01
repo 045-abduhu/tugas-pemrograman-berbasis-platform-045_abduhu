@@ -1,0 +1,4 @@
+﻿jadwal 1012 users [ 12, 13 ]
+#0 rejected name=PrismaClientKnownRequestError code=P2028 status=undefined message=Transaction API error: Unable to start a transaction in the given time.
+#1 fulfilled { id: 8, jadwalId: 1012, userId: 13 }
+count 1

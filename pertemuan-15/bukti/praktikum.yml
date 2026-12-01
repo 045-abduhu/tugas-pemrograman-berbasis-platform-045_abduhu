@@ -1,0 +1,48 @@
+name: Verifikasi praktikum
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend-web-docs:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root_test
+          MYSQL_DATABASE: praktikum
+          MYSQL_USER: praktikum
+          MYSQL_PASSWORD: praktikum_local
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -proot_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: mysql://praktikum:praktikum_local@127.0.0.1:3306/praktikum
+      JWT_SECRET: ci-secret-praktikum-32-karakter-minimal-abcdefgh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Setup backend
+        run: |
+          npm --prefix backend install
+          npm --prefix backend run generate
+          npm --prefix backend run db:deploy
+          npm --prefix backend run db:seed
+      - name: Test backend dengan MySQL
+        run: |
+          npm --prefix backend test
+          cd backend
+          RUN_DB_TESTS=1 npm test
+      - name: Web check dan build
+        run: |
+          npm --prefix web install
+          npm --prefix web run check
+          npm --prefix web run build
