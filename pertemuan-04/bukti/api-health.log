@@ -1,0 +1,26 @@
+﻿> npm run dev
+> node --watch src/server.js
+API siap pada port 3000
+
+$ curl -i http://localhost:3000/api/v1/health
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: http://localhost:5173
+Vary: Origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+Date: Tue, 01 Dec 2026 15:05:33 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok"}
+
+$ POST /api/v1/auth/login {"nim":"2026002","password":"mhs123"}
+200 OK -> token JWT diterima, user: id=2 nama="Citra Contoh" role=MAHASISWA
+
+$ POST /api/v1/auth/login {"nim":"2026002","password":"salah123"}
+401 Unauthorized -> {"message":"NIM atau password salah"}
+
+$ stop API, start lagi, login ulang akun seed
+health_after_restart=200
+login_after_restart: id=2 nama=Citra Contoh token_len=141

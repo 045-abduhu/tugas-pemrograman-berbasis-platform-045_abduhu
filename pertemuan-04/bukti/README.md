@@ -1,0 +1,1 @@
+# Bukti Praktikum Pertemuan 4\n\nSimpan screenshot asli hasil praktikummu di folder ini:\n- database.png\n- migrasi.png\n- seed.png\n- api-health.png\n\nAmbil screenshot setelah langkah terkait benar-benar berhasil. Jangan mengisi hasil aktual dengan hasil yang belum diuji.\n

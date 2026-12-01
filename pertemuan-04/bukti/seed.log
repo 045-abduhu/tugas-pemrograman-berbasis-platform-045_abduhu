@@ -1,0 +1,26 @@
+﻿=== SEED PERTAMA ===
+> prisma db seed
+Data fiktif siap: 3 akun, 6 jadwal (ID 1001–1006), dan contoh pendaftaran.
+Seed tidak menimpa field yang sudah ada; jalankan sebelum memulai latihan.
+
+=== SEED KEDUA (dijalankan ulang) ===
+> prisma db seed
+Data fiktif siap: 3 akun, 6 jadwal (ID 1001–1006), dan contoh pendaftaran.
+Seed tidak menimpa field yang sudah ada; jalankan sebelum memulai latihan.
+
+=== VERIFIKASI ISI DATABASE SETELAH 2X SEED ===
+users  jadwal  peserta
+3      6       2
+
+id  nim      nama              role
+1   2026001  Admin Praktikum   ADMIN
+2   2026002  Citra Contoh      MAHASISWA
+3   2026003  Damar Contoh      MAHASISWA
+
+id    judul                     kapasitas
+1001  Dasar HTTP dan Routing    20
+1002  Kelas Contoh Penuh        1
+1003  Validasi dan CRUD         15
+1004  Relasi dan Transaksi      15
+1005  Integrasi Web Svelte      20
+1006  Integrasi Mobile Flutter  20

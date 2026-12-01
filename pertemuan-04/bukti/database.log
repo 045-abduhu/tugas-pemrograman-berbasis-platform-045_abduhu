@@ -1,0 +1,19 @@
+﻿$ docker compose ps
+NAME                         IMAGE       COMMAND                  SERVICE   STATUS                    PORTS
+lampiran-kode-lengkap-db-1   mysql:8.4   "docker-entrypoint.s…"   db        Up (healthy)              127.0.0.1:3307->3306/tcp
+
+$ docker exec lampiran-kode-lengkap-db-1 mysql -upraktikum praktikum -e "..."
+users  jadwal  peserta
+3      6       2
+
+Tabel: User (id, nim unik, nama, passwordHash, role)
+       Jadwal (id, judul, kapasitas, createdAt)
+       Peserta (id, jadwalId -> Jadwal.id, userId -> User.id, unik gabungan jadwalId+userId)
+
+=== KASUS GAGAL: kredensial database salah ===
+$ DATABASE_URL="mysql://praktikum:password_salah@localhost:3307/praktikum" node src/server.js
+PrismaClientInitializationError: Authentication failed against database server,
+the provided database credentials for `praktikum` are not valid.
+  clientVersion: '6.19.3'
+  errorCode: 'P1000'
+EXIT=1  (server tidak pernah listen)
