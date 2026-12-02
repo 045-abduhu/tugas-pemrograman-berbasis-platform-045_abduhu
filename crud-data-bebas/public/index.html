@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Aplikasi CRUD Catatan — Express + SQLite" />
+    <title>CRUD Catatan</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div>
+          <h1>CRUD Catatan</h1>
+          <p class="tagline">Express + SQLite (node:sqlite) + Frontend Vanilla</p>
+        </div>
+        <span id="db-badge" class="badge">
+          <span class="dot"></span> SQLite
+        </span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card form-card" aria-labelledby="form-title">
+        <h2 id="form-title">Tambah Catatan Baru</h2>
+        <form id="note-form">
+          <input type="hidden" id="note-id" />
+          <div class="field">
+            <label for="note-title">Judul <span class="req">*</span></label>
+            <input
+              id="note-title"
+              name="title"
+              type="text"
+              maxlength="120"
+              placeholder="Tulis judul catatan..."
+              autocomplete="off"
+              required
+            />
+            <div class="hint"><span id="title-count">0</span>/120 karakter</div>
+          </div>
+          <div class="field">
+            <label for="note-content">Isi</label>
+            <textarea
+              id="note-content"
+              name="content"
+              rows="4"
+              maxlength="5000"
+              placeholder="Tulis isi catatan (opsional)..."
+            ></textarea>
+            <div class="hint"><span id="content-count">0</span>/5000 karakter</div>
+          </div>
+          <div id="form-error" class="form-error" hidden></div>
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              Simpan
+            </button>
+            <button
+              type="button"
+              id="cancel-btn"
+              class="btn btn-ghost"
+              hidden
+            >
+              Batal Edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-section" aria-labelledby="list-title">
+        <div class="list-head">
+          <h2 id="list-title">
+            Daftar Catatan <span id="total-count" class="count">0</span>
+          </h2>
+          <input
+            id="search"
+            type="search"
+            placeholder="Cari catatan..."
+            autocomplete="off"
+          />
+        </div>
+        <div id="notes-grid" class="notes-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>API: <code>GET/POST /api/notes</code> &middot; <code>GET/PUT/DELETE /api/notes/:id</code></p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>

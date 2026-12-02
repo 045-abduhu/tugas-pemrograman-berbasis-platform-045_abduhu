@@ -1,0 +1,17 @@
+{
+  "name": "crud-catatan",
+  "version": "1.0.0",
+  "description": "Fullstack CRUD Catatan — Express + SQLite (node:sqlite) + frontend vanilla",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
