@@ -376,7 +376,10 @@ class _RoomRail extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         itemCount: rooms.length,
         separatorBuilder: (_, __) => const SizedBox(width: 14),
-        itemBuilder: (_, i) => RoomCard(room: rooms[i], compact: true, onTap: () => onTap(rooms[i])),
+        itemBuilder: (_, i) => FadeSlideIn(
+          delay: Duration(milliseconds: 60 * i),
+          child: RoomCard(room: rooms[i], compact: true, onTap: () => onTap(rooms[i])),
+        ),
       ),
     );
   }

@@ -117,6 +117,43 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
       dividerColor: AppColors.line,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: _FadeSlideTransitionsBuilder(),
+          TargetPlatform.iOS: _FadeSlideTransitionsBuilder(),
+          TargetPlatform.windows: _FadeSlideTransitionsBuilder(),
+          TargetPlatform.macOS: _FadeSlideTransitionsBuilder(),
+          TargetPlatform.linux: _FadeSlideTransitionsBuilder(),
+          TargetPlatform.fuchsia: _FadeSlideTransitionsBuilder(),
+        },
+      ),
+    );
+  }
+}
+
+/// Transisi halaman seragam: memudar sambil naik sedikit.
+class _FadeSlideTransitionsBuilder extends PageTransitionsBuilder {
+  const _FadeSlideTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(begin: const Offset(0, 0.04), end: Offset.zero).animate(curved),
+        child: child,
+      ),
     );
   }
 }

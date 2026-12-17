@@ -50,7 +50,7 @@ class SkeletonBox extends StatefulWidget {
 
 class _SkeletonBoxState extends State<SkeletonBox> with SingleTickerProviderStateMixin {
   late final AnimationController _c =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1200))..repeat(reverse: true);
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))..repeat();
 
   @override
   void dispose() {
@@ -62,14 +62,68 @@ class _SkeletonBoxState extends State<SkeletonBox> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _c,
-      builder: (context, _) => Container(
-        width: widget.width,
-        height: widget.height,
-        decoration: BoxDecoration(
-          color: Color.lerp(const Color(0xFFEFEDE6), const Color(0xFFE3E0D5), _c.value),
-          borderRadius: BorderRadius.circular(widget.radius),
-        ),
-      ),
+      builder: (context, _) {
+        final t = _c.value;
+        return Container(
+          width: widget.width,
+          height: widget.height,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(widget.radius),
+            // Kilau bergerak (shimmer) dari kiri ke kanan.
+            gradient: LinearGradient(
+              begin: Alignment(-1.5 + 3 * t, 0),
+              end: Alignment(-0.5 + 3 * t, 0),
+              colors: const [Color(0xFFEFEDE6), Color(0xFFE2DED1), Color(0xFFEFEDE6)],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Animasi masuk halus (fade + naik sedikit) agar daftar terasa hidup.
+class FadeSlideIn extends StatefulWidget {
+  const FadeSlideIn({super.key, required this.child, this.delay = Duration.zero});
+
+  final Widget child;
+  final Duration delay;
+
+  @override
+  State<FadeSlideIn> createState() => _FadeSlideInState();
+}
+
+class _FadeSlideInState extends State<FadeSlideIn> with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+  late final CurvedAnimation _curved = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
+  late final Animation<Offset> _offset =
+      Tween<Offset>(begin: const Offset(0, 0.08), end: Offset.zero).animate(_curved);
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.delay == Duration.zero) {
+      _c.forward();
+    } else {
+      Future<void>.delayed(widget.delay, () {
+        if (mounted) _c.forward();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _curved.dispose();
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _curved,
+      child: SlideTransition(position: _offset, child: widget.child),
     );
   }
 }
