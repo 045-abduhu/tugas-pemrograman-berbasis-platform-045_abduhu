@@ -96,7 +96,7 @@ export async function changePassword(req: AuthRequest, res: Response) {
 
   await prisma.user.update({
     where: { id: user.id },
-    data: { password: await hashPassword(newPassword) },
+    data: { password: await hashPassword(newPassword), tokenVersion: { increment: 1 } },
   });
 
   return res.status(200).json({

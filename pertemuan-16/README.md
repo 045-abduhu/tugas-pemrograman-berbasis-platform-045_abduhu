@@ -157,6 +157,8 @@ Catatan: nama endpoint disesuaikan dengan struktur yang sudah ada (prefix `/api/
 - Booking APPROVED yang waktunya lewat otomatis menjadi COMPLETED; pengingat dikirim `REMINDER_LEAD_MINUTES` sebelum mulai.
 - Notifikasi email mengikuti preferensi `emailNotifications` akun, kecuali reset password yang selalu dikirim; akun nonaktif tidak menerima email. Kegagalan SMTP hanya masuk log server dan tidak membatalkan transaksi/notifikasi aplikasi.
 
+- Token JWT memuat versi sesi (`tokenVersion`). Setelah password diganti atau direset, semua token lama otomatis ditolak (401) sehingga pengguna harus masuk kembali; klien web dan mobile menangani ini dengan kembali ke halaman login.
+
 ## Pengujian
 
 Tes integrasi API membuat/ubah data uji. Jalankan hanya pada database disposable yang tidak berisi data pengguna; jangan mengarahkannya ke production atau database bersama.

@@ -129,6 +129,7 @@ export async function login(
     const token = generateToken({
       userId: user.id,
       role: user.role,
+      tokenVersion: user.tokenVersion,
     });
 
     return res.status(200).json({
@@ -245,7 +246,7 @@ export async function resetPassword(req: Request, res: Response) {
 
     const changedUser = await tx.$executeRaw`
       UPDATE \`User\`
-      SET \`password\` = ${hashedPassword}, \`updatedAt\` = ${now}
+      SET \`password\` = ${hashedPassword}, \`tokenVersion\` = \`tokenVersion\` + 1, \`updatedAt\` = ${now}
       WHERE \`id\` = ${resetToken.userId} AND \`isActive\` = TRUE
     `;
     if (changedUser !== 1) return false;

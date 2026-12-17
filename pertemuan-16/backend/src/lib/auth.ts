@@ -5,6 +5,8 @@ import jwt from "jsonwebtoken";
 export type AuthPayload = {
   userId: number;
   role: "STUDENT" | "ADMIN" | "DOSEN" | "PIMPINAN";
+  /** Dinaikkan setiap password diganti/direset agar token lama tidak berlaku. */
+  tokenVersion: number;
 };
 
 function getJwtSecret(): string {

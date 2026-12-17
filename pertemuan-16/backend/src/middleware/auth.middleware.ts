@@ -41,6 +41,7 @@ export async function authenticateToken(
     if (
       typeof payload === "string" ||
       typeof payload.userId !== "number" ||
+      typeof payload.tokenVersion !== "number" ||
       (payload.role !== "STUDENT" && payload.role !== "ADMIN" && payload.role !== "DOSEN" && payload.role !== "PIMPINAN")
     ) {
       return res.status(401).json({
@@ -53,13 +54,21 @@ export async function authenticateToken(
     // (bukan hanya dari isi token) agar penonaktifan akun langsung berlaku.
     const account = await prisma.user.findUnique({
       where: { id: payload.userId },
-      select: { id: true, role: true, isActive: true },
+      select: { id: true, role: true, isActive: true, tokenVersion: true },
     });
 
     if (!account) {
       return res.status(401).json({
         success: false,
         message: "Akun tidak ditemukan",
+      });
+    }
+
+    // Password sudah diganti/direset sejak token diterbitkan: minta login ulang.
+    if (payload.tokenVersion !== account.tokenVersion) {
+      return res.status(401).json({
+        success: false,
+        message: "Sesi sudah tidak berlaku. Silakan masuk kembali.",
       });
     }
 

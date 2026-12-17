@@ -67,6 +67,7 @@ model User {
   role               UserRole @default(STUDENT)
   isActive           Boolean  @default(true)
   emailNotifications Boolean  @default(true)
+  tokenVersion       Int      @default(0)
   bookingBlockedUntil DateTime?
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
