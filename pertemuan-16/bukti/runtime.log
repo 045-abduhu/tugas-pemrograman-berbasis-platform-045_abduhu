@@ -1,0 +1,5 @@
+﻿===== Layanan berjalan (2026-12-17 23.25) =====
+GET http://localhost:3000/api/v1/health -> {"success":true,"message":"Server RuangKu berjalan","timestamp":"2026-12-17T16:25:49.579Z"}
+GET http://localhost:3000/api/v1/health/db -> {"success":true,"message":"Koneksi database RuangKu berhasil"}
+GET http://localhost:5173 (admin web) -> HTTP 200
+GET http://localhost:5174 (Flutter web) -> HTTP 200

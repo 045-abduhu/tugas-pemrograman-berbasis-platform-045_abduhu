@@ -33,10 +33,19 @@ class RoomCard extends StatelessWidget {
             const SizedBox(height: 8),
             RoomStatusChip(available: room.isAvailable, inUse: room.inUseNow),
             const SizedBox(height: 5),
-            Text('Antrean ${room.waitlistCount} orang', style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
-            if (room.availabilityMessage != null)
-              Text(room.availabilityMessage!, maxLines: 2, overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+            // Expanded menjaga kartu tetap muat pada tinggi induk yang tetap:
+            // teks bawah dipotong dengan elipsis, bukan overflow.
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Text('Antrean ${room.waitlistCount} orang', maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                if (room.availabilityMessage != null)
+                  Flexible(
+                    child: Text(room.availabilityMessage!, maxLines: 2, overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                  ),
+              ]),
+            ),
           ]),
         ),
       );

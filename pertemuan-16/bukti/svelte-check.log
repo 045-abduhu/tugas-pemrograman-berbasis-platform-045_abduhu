@@ -1,0 +1,10 @@
+﻿===== npm run check (svelte-check) =====
+
+> admin-web@0.0.1 check
+> svelte-kit sync && svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\abduh\tugas-pemrograman-berbasis-platform-045_abduhu\pertemuan-16\admin-web
+Getting Svelte diagnostics...
+
+[32msvelte-check found 0 errors and 0 warnings
+[39m

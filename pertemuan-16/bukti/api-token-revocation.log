@@ -1,0 +1,7 @@
+﻿===== Uji pencabutan token setelah ganti password =====
+1. login admin berhasil; GET /auth/me dengan token baru = 200 (harus 200)
+2. password diganti; GET /auth/me dengan token lama = 401 (harus 401)
+3. login dengan password lama = ditolak (benar)
+4. login dengan password baru; GET /auth/me = 200 (harus 200)
+5. password dikembalikan; GET /auth/me dengan token t2 = 401 (harus 401)
+6. login ulang dengan password demo = True
