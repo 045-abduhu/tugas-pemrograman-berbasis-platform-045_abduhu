@@ -23,7 +23,7 @@ class ProfileScreen extends StatelessWidget {
       confirmLabel: 'Keluar',
       danger: true,
     );
-    if (ok) {
+    if (ok && context.mounted) {
       context.read<NavState>().go(0);
       await auth.logout();
     }

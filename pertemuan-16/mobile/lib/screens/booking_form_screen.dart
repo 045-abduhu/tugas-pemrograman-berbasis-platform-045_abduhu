@@ -74,15 +74,19 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
     try {
       final key = dateKey(_date);
       final schedule = await context.read<ApiService>().roomSchedule(widget.room.id, key, key);
-      if (mounted) setState(() {
-        _scheduleData = schedule;
-        _slots = schedule.bookings;
-      });
+      if (mounted) {
+        setState(() {
+          _scheduleData = schedule;
+          _slots = schedule.bookings;
+        });
+      }
     } catch (_) {
-      if (mounted) setState(() {
-        _slots = [];
-        _scheduleData = null;
-      });
+      if (mounted) {
+        setState(() {
+          _slots = [];
+          _scheduleData = null;
+        });
+      }
     } finally {
       if (mounted) setState(() => _slotsLoading = false);
     }
@@ -174,6 +178,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
       start: start,
       end: end,
     );
+    if (!mounted) return;
     context.read<RefreshState>().bump();
     context.read<NavState>().go(3);
     Navigator.of(context).popUntil((route) => route.isFirst);

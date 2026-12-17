@@ -6,7 +6,6 @@ import '../core/api_service.dart';
 import '../core/format.dart';
 import '../core/theme.dart';
 import '../models/models.dart';
-import '../state/auth_state.dart';
 import '../widgets/common.dart';
 import 'booking_detail_screen.dart';
 

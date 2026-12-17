@@ -56,13 +56,14 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
     setState(() => _attendanceWorking = true);
     try {
       final api = context.read<ApiService>();
+      final refresh = context.read<RefreshState>();
       if (checkIn) {
         await api.checkInBooking(widget.bookingId);
       } else {
         await api.checkOutBooking(widget.bookingId);
       }
       _changed = true;
-      context.read<RefreshState>().bump();
+      refresh.bump();
       if (mounted) {
         showSnack(context, checkIn ? 'Check-in berhasil dicatat' : 'Check-out berhasil dicatat');
         _reload();
@@ -155,9 +156,10 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
 
     setState(() => _extending = true);
     try {
+      final refresh = context.read<RefreshState>();
       await context.read<ApiService>().requestBookingExtension(booking.id, requestedEnd);
       _changed = true;
-      context.read<RefreshState>().bump();
+      refresh.bump();
       if (mounted) {
         showSnack(context, 'Permintaan perpanjangan berhasil diajukan');
         _reload();

@@ -159,7 +159,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         try {
                           await next;
                         } on ApiException catch (error) {
-                          if (mounted) showSnack(context, error.message, error: true);
+                          if (context.mounted) showSnack(context, error.message, error: true);
                         }
                       },
                       child: ListView.separated(
