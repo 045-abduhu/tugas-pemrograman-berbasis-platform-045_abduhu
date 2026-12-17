@@ -280,6 +280,7 @@ class _RoomDetailScreenState extends State<RoomDetailScreen> {
           decoration: const BoxDecoration(
             color: AppColors.surface,
             border: Border(top: BorderSide(color: AppColors.line)),
+            boxShadow: [BoxShadow(color: Color(0x0F101828), blurRadius: 24, offset: Offset(0, -6))],
           ),
           child: SafeArea(
             top: false,
